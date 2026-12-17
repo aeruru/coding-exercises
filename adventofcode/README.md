@@ -62,3 +62,48 @@ cargo run -- input.txt
 ```
 
 You can also pass a path to another file to reuse it across both languages.
+
+## Working together on main
+
+We all push directly to `main`. Use `git pull --rebase` to replay your
+unpublished commits on top of everyone else's latest work. That keeps the
+history linear without creating a merge commit. Never force-push to `main`.
+
+### Before you start
+
+Run these commands from the repository root. If `git status` shows unfinished
+work, commit it or stash it before switching branches or pulling.
+
+```sh
+git status
+git switch main
+git pull --rebase origin main
+```
+
+### When you're ready to share
+
+Run your code, then stage just your folder. Replace the day, language, name,
+and commit message in this example. Check the staged changes before committing.
+
+```sh
+git add adventofcode/2026/day01/python/winry
+git diff --cached
+git commit -m "Winry: complete day 1 part 1 in Python"
+git pull --rebase origin main
+git push origin main
+```
+
+If someone pushes between your pull and push, Git may reject your push as
+non-fast-forward. Repeat the last two commands. Your commit is still local.
+
+### If a rebase stops for conflicts
+
+1. Run `git status` to find the conflicting files.
+2. Open each file, combine the changes you want to keep, and remove the
+   `<<<<<<<`, `=======`, and `>>>>>>>` marker lines.
+3. Run `git add path/to/file` for each resolved file, then `git rebase --continue`.
+4. Repeat if Git stops again. Once the rebase finishes, rerun your code and
+   run `git push origin main`.
+
+If you're unsure how to combine changes, run `git rebase --abort` to return
+to your pre-rebase state and check with the person who edited the same file.
