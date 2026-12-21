@@ -50,6 +50,8 @@ cd adventofcode/2026/day01/rust/aerry
 cargo run
 ```
 
+To learn the basics of Rust, look through the [Rust by Example pages](https://doc.rust-lang.org/rust-by-example) from Hello World to Flow of Control
+
 ## Personal input
 
 Save your own puzzle input as `input.txt` next to `main.py` or `Cargo.toml`.
