@@ -50,13 +50,15 @@ cd adventofcode/2026/day01/rust/aerry
 cargo run
 ```
 
-To learn the basics of Rust, look through the [Rust by Example pages](https://doc.rust-lang.org/rust-by-example) from Hello World to Flow of Control
+To learn the basics of Rust, look through the [Rust by Example pages]
+(https://doc.rust-lang.org/rust-by-example) from Hello World to Flow of 
+Control
 
 ## Personal input
 
-Save your own puzzle input as `input.txt` next to `main.py` or `Cargo.toml`.
-Git ignores that filename. Keep the shared `sample.txt` for the public example.
-From your project folder, run the command for your language.
+Save your own puzzle input as `test.txt` next to `main.py` or `Cargo.toml`.
+Git ignores that filename. Each day will have a `sample.txt` for the small 
+public example and `input.txt` for the actual puzzle input. From your project folder, run the command for your language.
 
 ```sh
 python main.py input.txt
