@@ -56,9 +56,12 @@ Control
 
 ## Personal input
 
-Save your own puzzle input as `test.txt` next to `main.py` or `Cargo.toml`.
-Git ignores that filename. Each day will have a `sample.txt` for the small 
-public example and `input.txt` for the actual puzzle input. From your project folder, run the command for your language.
+Save the puzzle input generated for you as `input.txt` next to `main.py` or 
+`Cargo.toml`. Git ignores that filename. Each day will have a `sample.txt` for 
+the small public example. You can also create a `debug.txt` that is ignored to
+test your implementation.
+
+From your project folder, run the command for your language.
 
 ```sh
 python main.py input.txt
