@@ -1,3 +1,7 @@
+#[path = "../../../../../timing.rs"]
+mod timing;
+
+use timing::time_solution;
 use std::{env, fs, io, path::PathBuf};
 
 fn part1(_data: &str) -> String {
@@ -16,7 +20,7 @@ fn main() -> io::Result<()> {
         .map(PathBuf::from)
         .unwrap_or_else(|| PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../sample.txt"));
     let data = fs::read_to_string(path)?;
-    println!("Part 1: {}", part1(&data));
-    println!("Part 2: {}", part2(&data));
+    println!("Part 1: {}", time_solution(part1, &data));
+    println!("Part 2: {}", time_solution(part2, &data));
     Ok(())
 }

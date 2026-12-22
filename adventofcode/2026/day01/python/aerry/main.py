@@ -1,6 +1,8 @@
 from pathlib import Path
 import sys
-import time
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[4]))
+from timing import time_solution
 
 def bubble_sort_optimized_part1(data: list[int]) -> list[int]:
     print(bubble_sort_optimized_part1.__name__)
@@ -95,13 +97,6 @@ def sort_part1(data: list[int]) -> list[int]:
     answer = top3_ids[0] * top3_ids[1] * top3_ids[2]
     return answer
 
-def time_solution(func):
-    start = time.perf_counter_ns()
-    result = func
-    elapsed = time.perf_counter_ns() - start
-    print(f"Time taken: {elapsed / 1_000_000:.6f} ms")
-    return result
-
 if __name__ == "__main__":
     path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parents[2] / "sample.txt"
     
@@ -112,10 +107,10 @@ if __name__ == "__main__":
     print("Data: ", data)
     print("")
 
-    print("result: ", time_solution(sort_part1(data)))
+    print("result: ", time_solution(sort_part1, data))
     print("")
-    print("result: ", time_solution(bubble_sort_part1(data)))
+    print("result: ", time_solution(bubble_sort_part1, data))
     print("")
-    print("result: ", time_solution(bubble_sort_optimized_part1(data)))
+    print("result: ", time_solution(bubble_sort_optimized_part1, data))
     print("")
     print("")

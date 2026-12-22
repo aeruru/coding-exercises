@@ -23,6 +23,14 @@ public example from the day's puzzle page. Fill in `part1` and `part2` in
 your own file. Both receive the entire input as text, including line breaks.
 The starters print `Not implemented` until you change them.
 
+## Comparing times
+
+The starters print the time in milliseconds before each answer. The shared
+helpers in [timing.py](timing.py) and [timing.rs](timing.rs) time one call,
+including any printing inside your solution. Reading the file happens first.
+To compare approaches, use the same input and computer, run each a few times,
+and leave out debug prints. For optimized Rust builds, use `cargo run --release`.
+
 ## Python
 
 Install [Python 3](https://www.python.org/downloads/) and open a new terminal.
