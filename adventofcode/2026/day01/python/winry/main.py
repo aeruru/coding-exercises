@@ -7,6 +7,8 @@ from timing import time_solution
 
 def part1(data: str):
     # TODO
+    # problem: find 3 highest numbers of IDs in a list input
+    # solution: sort and retrieve indices 0, 1, and 2 then multiply them
     return "Not implemented"
 
 
