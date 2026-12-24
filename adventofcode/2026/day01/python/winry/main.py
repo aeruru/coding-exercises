@@ -9,6 +9,21 @@ def part1(data: str):
     # TODO
     # problem: find 3 highest numbers of IDs in a list input
     # solution: sort and retrieve indices 0, 1, and 2 then multiply them
+    print("I'm winry and I'm awesome")
+    print(data)
+    lines = data.splitlines()
+    # turn each line into a list of numbers and add to dictionaries
+    # if a number key is already in the dictionary, increment the value
+    frequency_dict = {}
+
+    for line in lines:
+        num = int(line)
+        if num not in frequency_dict:
+            frequency_dict[num] = 1
+        else:
+            frequency_dict[num] += 1
+        print(frequency_dict)
+        
     return "Not implemented"
 
 
