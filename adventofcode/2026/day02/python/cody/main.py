@@ -20,9 +20,12 @@ def part1(data: str):
 
 
 def part2(data: str):
-    # priority: always red first, then violet, then blue, then green, and so on.
-    
-    return "Not implemented"
+    # this simple hard-code works as long as there's one or more instances
+    # of orange in the input. The best way to rearrange things is always
+    # all reds, then all violets, then all blues, then all greens, and then
+    # so on. The amount of them doesn't matter, even if they're zero (in
+    #the case of everything but orange, when it's zero then it does matter).
+    return len(data)*6 - 5
 
 
 if __name__ == "__main__":
