@@ -28,12 +28,43 @@ def part1(data: str):
     return total_distance
 
 def part2(data: str):
-    # TODO
-    return "Not implemented"
+    char_list = [c for c in data.strip()]
+    print("char_list: ", char_list)
 
+    waypoint_frequencies = [0, 0, 0, 0, 0, 0]
+    for c in char_list:
+        waypoint_frequencies[get_waypoint(c)] += 1
+    print("waypoint_frequencies: ", waypoint_frequencies)
+
+    total_distance = 0
+    current_waypoint = 0
+    for i in range(len(WAYPOINTS)):
+        for j in range(len(WAYPOINTS), 0, -1):
+            furthest_waypoint = (current_waypoint + j) % 6
+            furthest_frequency = waypoint_frequencies[furthest_waypoint]
+            print(f"i: {i}, j: {j}, furthest waypoint: {furthest_waypoint}, furthest freq: {furthest_frequency}")
+            if furthest_frequency > 0:
+                print("add distance: ", j * furthest_frequency)
+                total_distance += j + (6 * (furthest_frequency - 1))
+
+                # update current waypoint and clear out this waypoint's
+                # frequency so we can't use it again
+                current_waypoint = furthest_waypoint
+                waypoint_frequencies[furthest_waypoint] = 0
+                break
+
+    print("total distance: ", total_distance)
+    return total_distance
 
 if __name__ == "__main__":
-    path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parents[2] / "sample.txt"
-    data = path.read_text(encoding="utf-8")
-    print("Part 1:", time_solution(part1, data))
-    print("Part 2:", time_solution(part2, data))
+    if len(sys.argv) > 2:
+        sample1 = Path(sys.argv[1]).read_text(encoding="utf-8")
+        sample2 = Path(sys.argv[2]).read_text(encoding="utf-8")
+    else:
+        base_path = Path(__file__).parents[2]
+        sample1 = (base_path / "sample.txt").read_text(encoding="utf-8")
+        sample2 = (base_path / "sample2.txt").read_text(encoding="utf-8")
+
+    print("Part 1:", time_solution(part1, sample1))
+    print()
+    print("Part 2:", time_solution(part2, sample2))
