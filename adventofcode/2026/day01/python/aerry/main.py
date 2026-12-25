@@ -68,8 +68,8 @@ def bubble_sort_part1(data: list[int]) -> list[int]:
     answer = top3_ids[0] * top3_ids[1] * top3_ids[2]
     return answer
 
-def sort_part1(data: list[int]) -> list[int]:
-    print(sort_part1.__name__)
+def sort_part1_and_part2(data: list[int]) -> (int, int):
+    print(sort_part1_and_part2.__name__)
 
     frequency = {}
     for i in range(len(data)):
@@ -81,20 +81,29 @@ def sort_part1(data: list[int]) -> list[int]:
     sorted_frequencies = list(map(int, frequency.values()))
     sorted_frequencies.sort(reverse=True)
     top3_frequencies = sorted_frequencies[:3]
+    bottom3_frequencies = sorted_frequencies[-3:]
 
     print("Top 3 frequencies: ", top3_frequencies)
+    print("Bottom 3 frequencies: ", bottom3_frequencies)
 
-    filled = 0
     top3_ids = []
-    while filled < 3:
-        for key, value in frequency.items():
+    bottom3_ids = []
+    for key, value in frequency.items():
+        if len(top3_ids) < 3:
             if value in top3_frequencies:
                 top3_ids.append(key)
-                filled += 1
+        if len(bottom3_ids) < 3:
+            if value in bottom3_frequencies:
+                bottom3_ids.append(key)
     
     print("Top 3 ids: ", top3_ids)
+    print("Bottom 3 ids: ", bottom3_ids)
 
-    answer = top3_ids[0] * top3_ids[1] * top3_ids[2]
+    part1_answer = top3_ids[0] * top3_ids[1] * top3_ids[2]
+    part2_answer = bottom3_ids[0] * bottom3_ids[1] * bottom3_ids[2]
+    answer = (part1_answer, part2_answer)
+
+    print("Answer: ", answer)
     return answer
 
 if __name__ == "__main__":
@@ -107,7 +116,7 @@ if __name__ == "__main__":
     print("Data: ", data)
     print("")
 
-    print("result: ", time_solution(sort_part1, data))
+    print("result: ", time_solution(sort_part1_and_part2, data))
     print("")
     print("result: ", time_solution(bubble_sort_part1, data))
     print("")
