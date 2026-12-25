@@ -1,0 +1,17 @@
+[[samples]]
+name = "Sample 1"
+part = 1
+data = '''
+Seed: abcde
+Password start: 60
+Password length: 8
+'''
+
+[[samples]]
+name = "Sample 1"
+part = 2
+data = '''
+Seed: abcde
+Password start: 60
+Password length: 8
+'''

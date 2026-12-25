@@ -23,6 +23,37 @@ public example from the day's puzzle page. Fill in `part1` and `part2` in
 your own file. Both receive the entire input as text, including line breaks.
 The starters print `Not implemented` until you change them.
 
+## Running samples
+
+Days 1 and 2 use text files. Starting on Day 3, edit the day's shared
+`sample.toml`. Copy a block for each example, set `part` to 1 or 2, and paste
+the input between the triple single quotes. No indentation or escaping is
+needed. Spaces and blank lines inside the input count.
+
+```toml
+[[samples]]
+name = "Small grid"
+part = 1
+data = '''
+#.#
+...
+#.#
+'''
+
+[[samples]]
+name = "Single row"
+part = 2
+data = '''
+#.#
+'''
+```
+
+Run without arguments to try every sample in order. To test the same input
+on both parts, include one block per part. The shared runners
+([Python](runner.py) and [Rust](runner.rs)) also accept another `.toml` file
+or a plain text file like `input.txt` that runs both parts. Cargo downloads
+`serde` and `toml` on the first build.
+
 ## Comparing times
 
 The starters print the time in milliseconds before each answer. The shared
@@ -33,7 +64,7 @@ and leave out debug prints. For optimized Rust builds, use `cargo run --release`
 
 ## Python
 
-Install [Python 3](https://www.python.org/downloads/) and open a new terminal.
+Install [Python 3.11 or newer](https://www.python.org/downloads/) and open a new terminal.
 No extra packages are needed. On Windows, try `py` if `python` is unavailable.
 On macOS or Linux, use `python3` if needed.
 
@@ -65,7 +96,7 @@ Control
 ## Personal input
 
 Save the puzzle input generated for you as `input.txt` next to `main.py` or 
-`Cargo.toml`. Each day will have a `sample.txt` for the small public example. 
+`Cargo.toml`.
 You can also create a `debug.txt` that is ignored to test your implementation.
 
 From your project folder, run the command for your language.
@@ -75,7 +106,15 @@ python main.py input.txt
 cargo run -- input.txt
 ```
 
-You can also pass a path to another file to reuse it across both languages.
+Starting on Day 3, pass two files to use different inputs. The runner reads
+both as plain text, using the first for Part 1 and the second for Part 2.
+
+```sh
+python main.py input1.txt input2.txt
+cargo run -- input1.txt input2.txt
+```
+
+You can also pass paths to files elsewhere to reuse them across both languages.
 
 ## Working together on main
 

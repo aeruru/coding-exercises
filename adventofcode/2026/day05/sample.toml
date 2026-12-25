@@ -1,0 +1,13 @@
+[[samples]]
+name = "Sample 1"
+part = 1
+data = '''
+[9] [*9] [/2] [1->9] [oct] [bksp]
+'''
+
+[[samples]]
+name = "Sample 1"
+part = 2
+data = '''
+[9] [*9] [/2] [1->9] [oct] [bksp]
+'''
