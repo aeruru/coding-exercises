@@ -1,8 +1,5 @@
 # test files used for debugging
-test.txt
-
-# Input files from advent of code system which generates it in a way that is not shareable
-input.txt
+debug.txt
 
 __pycache__/
 target/
