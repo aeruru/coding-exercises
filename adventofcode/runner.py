@@ -43,6 +43,7 @@ def run(default_path, part1, part2):
             else:
                 print(f"FAIL - expected {str(expected)!r}, got {result!r}")
                 failed = True
+            print()
 
     if failed:
         raise SystemExit(1)
