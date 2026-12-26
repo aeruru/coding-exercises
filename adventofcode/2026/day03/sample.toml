@@ -1,6 +1,7 @@
 [[samples]]
-name = "Sample 1"
+name = "1 Square Sample 1"
 part = 1
+answer = 1
 data = '''
 #...#
 .....
@@ -10,12 +11,110 @@ data = '''
 '''
 
 [[samples]]
-name = "Sample 1"
-part = 2
+name = "1 Square Sample 2"
+part = 1
+answer = 1
+data = '''
+.#..#
+.....
+.....
+.#..#
+.....
+'''
+
+[[samples]]
+name = "1 Square Sample 3"
+part = 1
+answer = 1
+data = '''
+.....
+.....
+.##..
+.##..
+.....
+'''
+
+[[samples]]
+name = "1 Square Sample 4"
+part = 1
+answer = 1
+data = '''
+#.###
+.##.#
+##.##
+.#.#.
+.##.#
+'''
+
+[[samples]]
+name = "2 Square Sample 1"
+part = 1
+answer = 2
+data = '''
+#..#
+.##.
+.##.
+#..#
+'''
+
+[[samples]]
+name = "2 Square Sample 2"
+part = 1
+answer = 2
 data = '''
 #...#
 .....
+..#.#
 .....
+#.#.#
+'''
+
+[[samples]]
+name = "2 Square Sample 3"
+part = 1
+answer = 2
+data = '''
+#...#..
+.......
+..#...#
+.......
+#...#..
+.......
+..#...#
+'''
+
+[[samples]]
+name = "2 Square Sample 4"
+part = 1
+answer = 2
+data = '''
+.##..
+.##.#
 .....
-#...#
+#.##.
+..##.
+'''
+
+[[samples]]
+name = "5 Square Sample 1"
+part = 1
+answer = 5
+data = '''
+#.#.#
+.....
+#.#.#
+.....
+#.#.#
+'''
+
+[[samples]]
+name = "30 Square Sample 1"
+part = 1
+answer = 30
+data = '''
+#####
+#####
+#####
+#####
+#####
 '''
