@@ -59,27 +59,17 @@ def part1(data: str):
 
 
 def part2(data: str):
-    # same as part 1, but without comments AND we need to do all squares, even
-    # rotated. in this diagram, # is the squares that are considered. during
-    # size 2, the following squares are considered:
-    # #.#   .#..   ..#..  ..#.
-    # ...   ...#   .....  #...
-    # #.#   #...   #...#  ...#
-    #       ..#.   .....  .#..
-    #              ..#..
+    # part 1 but I quit possibleSquares, it is too hard to manage. I'm just
+    # going to do a raw check instead of filling possibleSquares out. I will
+    # only be checking squares in which the three other vertices are ones I
+    # haven't checked yet, which are the ones where the top-right corner is to
+    # the right and not above the current point.
 
     lines = data.split("\n")
     height = len(lines)
     width = len(lines[0])
-    possibleSquares = [[[] for char in range(width)] for line in range(height)]
     print(width, height)
 
-    # list structure:
-    # [ (row level)
-    #   [ (individual cell inside the row)
-    #     [3] (square with number in it, linked to two other cells through
-    #   ]      being the exact same object)
-    # ]
     y = 0
     x = 0
     squares = 0
@@ -88,59 +78,37 @@ def part2(data: str):
             print("")
             print("." + str(x) + str(y))
             if char == "#":
-                for possibleSquare in possibleSquares[y][x]:
-                    possibleSquare[0] -= 1
-                    if possibleSquare[0] == 0:
-                        print(possibleSquare)
-                        squares += 1
-
-                # add new possible squares to list
-                squareSize = 1
+                cornerOffsetX = 1
                 while True:
                     try:
-                        square = [3]
-                        testVar = 0
-                        possibleSquares[y][x+squareSize].append(square)
-                        possibleSquares[y+squareSize][x+squareSize].append(square)
-                        possibleSquares[y+squareSize][x].append(square)
+                        tilesToCheck = [lines[y]              [x+cornerOffsetX],
+                                        lines[y+cornerOffsetX][x+cornerOffsetX],
+                                        lines[y+cornerOffsetX][x]]
+                        if ((tilesToCheck[0] == "#") & (tilesToCheck[1] == "#") & (tilesToCheck[2] == "#")):
+                            squares += 1
+                            print("square made!", cornerOffsetX)
 
-                        squareSlant = 1
-                        while squareSlant <= squareSize:
+                        cornerOffsetY = 1
+                        while x-cornerOffsetY >= 0:
                             try:
-                                square = [3, x, y, squareSize, squareSlant]
-                                possibleSquares[y+squareSlant][x+squareSize].append(square)
-                                possibleSquares[y+squareSize+squareSlant][x+squareSize-squareSlant].append(square)
-                                possibleSquares[y+squareSize][x-squareSlant].append(square)
-                                squareSlant += 1
-                            except:
+                                tilesToCheck = [lines[y+cornerOffsetY]              [x+cornerOffsetX],
+                                                lines[y+cornerOffsetX+cornerOffsetY][x+cornerOffsetX-cornerOffsetY],
+                                                lines[y+cornerOffsetX]              [x-cornerOffsetY]]
+                                if ((tilesToCheck[0] == "#") & (tilesToCheck[1] == "#") & (tilesToCheck[2] == "#")):
+                                    squares += 1
+                                    print("square made!", cornerOffsetX, cornerOffsetY)
+                                cornerOffsetY += 1
+                            except IndexError:
                                 break
 
-                        squareSize += 1
+                        cornerOffsetX += 1
                     except IndexError:
-                        break
-
-                squareSize = 1
-                while squareSize <= x:
-                    try:
-                        squareSlant = 1
-                        while squareSlant < squareSize:
-                            try:
-                                square = [3, x, y, squareSize, -squareSlant]
-                                possibleSquares[y+squareSlant][x-squareSize].append(square)
-                                possibleSquares[y+squareSize+squareSlant][x-squareSize+squareSlant].append(square)
-                                possibleSquares[y+squareSize][x+squareSlant].append(square)
-                                squareSlant += 1
-                            except:
-                                break
-                        squareSize += 1
-                    except:
                         break
 
 
             x += 1
         y += 1
         x = 0
-    print(possibleSquares)
 
     return squares
 
