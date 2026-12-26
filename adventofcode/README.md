@@ -34,6 +34,7 @@ needed. Spaces and blank lines inside the input count.
 [[samples]]
 name = "Small grid"
 part = 1
+answer = 4
 data = '''
 #.#
 ...
@@ -47,6 +48,13 @@ data = '''
 #.#
 '''
 ```
+
+Add an optional `answer` to check a sample. Use an integer like `4` or a
+string like `"004"`. Both runners compare the displayed answer exactly,
+including spaces and leading zeros. A match prints `PASS`. A mismatch prints
+`FAIL` with the expected and actual answers. All samples run before the
+program exits with a nonzero status if any check failed. Leave out `answer`
+to just print the result and time.
 
 Run without arguments to try every sample in order. To test the same input
 on both parts, include one block per part. The shared runners

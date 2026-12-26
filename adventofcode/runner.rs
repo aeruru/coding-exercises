@@ -15,6 +15,14 @@ struct Sample {
     name: String,
     part: u8,
     data: String,
+    answer: Option<Answer>,
+}
+
+#[derive(Deserialize)]
+#[serde(untagged)]
+enum Answer {
+    Number(i64),
+    Text(String),
 }
 
 pub fn run<A: Display, B: Display>(
@@ -41,13 +49,30 @@ pub fn run<A: Display, B: Display>(
     }
 
     let input: Input = toml::from_str(&text)?;
-    for Sample { name, part, data } in input.samples {
+    let mut failed = false;
+    for Sample { name, part, data, answer } in input.samples {
         println!("{name} (Part {part})");
-        match part {
-            1 => println!("Answer: {}", time_solution(part1, &data)),
-            2 => println!("Answer: {}", time_solution(part2, &data)),
+        let result = match part {
+            1 => time_solution(part1, &data).to_string(),
+            2 => time_solution(part2, &data).to_string(),
             _ => return Err(format!("{name}: part must be 1 or 2").into()),
+        };
+        println!("Answer: {result}");
+        if let Some(answer) = answer {
+            let expected = match answer {
+                Answer::Number(n) => n.to_string(),
+                Answer::Text(s) => s,
+            };
+            if result == expected {
+                println!("PASS");
+            } else {
+                println!("FAIL - expected {expected:?}, got {result:?}");
+                failed = true;
+            }
         }
+    }
+    if failed {
+        return Err("One or more samples failed".into());
     }
     Ok(())
 }

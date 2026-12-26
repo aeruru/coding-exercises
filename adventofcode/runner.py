@@ -22,6 +22,7 @@ def run(default_path, part1, part2):
     if not isinstance(samples, list):
         raise ValueError("Expected a samples array")
 
+    failed = False
     for sample in samples:
         name, part, data = sample["name"], sample["part"], sample["data"]
         if not isinstance(name, str) or not isinstance(data, str):
@@ -31,4 +32,17 @@ def run(default_path, part1, part2):
 
         print(f"{name} (Part {part})")
         solution = part1 if part == 1 else part2
-        print("Answer:", time_solution(solution, data))
+        result = str(time_solution(solution, data))
+        print("Answer:", result)
+        if "answer" in sample:
+            expected = sample["answer"]
+            if type(expected) not in (int, str):
+                raise ValueError(f"{name}: answer must be an integer or string")
+            if result == str(expected):
+                print("PASS")
+            else:
+                print(f"FAIL - expected {str(expected)!r}, got {result!r}")
+                failed = True
+
+    if failed:
+        raise SystemExit(1)
