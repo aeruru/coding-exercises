@@ -27,7 +27,7 @@ def part1(data: str):
 
     return total_distance
 
-def part2(data: str):
+def part2_simulated(data: str):
     char_list = [c for c in data.strip()]
     print("char_list: ", char_list)
 
@@ -56,6 +56,26 @@ def part2(data: str):
     print("total distance: ", total_distance)
     return total_distance
 
+# based on cody's observation of that total distance is really 
+# just # of instructions * 6 with minor adjustments
+def part2_calculated(data:str):
+    data = data.strip()
+    instruction_length = len(data)
+    
+    instruction_waypoints = [False] * len(WAYPOINTS)
+    for c in data:
+        instruction_waypoints[get_waypoint(c)] = True
+    
+    total_distance = instruction_length * 6
+    possible_reduced_distance = 0
+    for i in range(len(WAYPOINTS) - 1, 0, -1):
+        possible_reduced_distance += 1
+        if instruction_waypoints[i]:
+            total_distance = total_distance - possible_reduced_distance
+            possible_reduced_distance = 0
+
+    return total_distance
+
 if __name__ == "__main__":
     if len(sys.argv) > 2:
         sample1 = Path(sys.argv[1]).read_text(encoding="utf-8")
@@ -67,4 +87,5 @@ if __name__ == "__main__":
 
     print("Part 1:", time_solution(part1, sample1))
     print()
-    print("Part 2:", time_solution(part2, sample2))
+    print("Part 2 simmed:", time_solution(part2_simulated, sample2))
+    print("Part 2 calced:", time_solution(part2_calculated, sample2))
