@@ -60,19 +60,14 @@ def part2_simulated(data: str):
 # just # of instructions * 6 with minor adjustments
 def part2_calculated(data:str):
     data = data.strip()
+    
     instruction_length = len(data)
-    
-    instruction_waypoints = [False] * len(WAYPOINTS)
-    for c in data:
-        instruction_waypoints[get_waypoint(c)] = True
-    
     total_distance = instruction_length * 6
-    possible_reduced_distance = 0
-    for i in range(len(WAYPOINTS) - 1, 0, -1):
-        possible_reduced_distance += 1
-        if instruction_waypoints[i]:
-            total_distance = total_distance - possible_reduced_distance
-            possible_reduced_distance = 0
+
+    for i in range(1, len(WAYPOINTS)):
+        if data.find(WAYPOINTS[i]) >= 0:
+            total_distance -= (len(WAYPOINTS) - i)
+            break;
 
     return total_distance
 
