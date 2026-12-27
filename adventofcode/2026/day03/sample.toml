@@ -118,3 +118,107 @@ data = '''
 #####
 #####
 '''
+
+[[samples]]
+name = "1 Square Sample 1"
+part = 2
+answer = 1
+data = '''
+#...#
+.....
+.....
+.....
+#...#
+'''
+
+[[samples]]
+name = "1 Square Sample 2"
+part = 2
+answer = 1
+data = '''
+.#...
+....#
+.....
+#....
+...#.
+'''
+
+[[samples]]
+name = "1 Square Sample 3"
+part = 2
+answer = 1
+data = '''
+..#..
+.....
+#...#
+.....
+..#..
+'''
+
+[[samples]]
+name = "1 Square Sample 4"
+part = 2
+answer = 1
+data = '''
+....#..
+.......
+#......
+.......
+......#
+.......
+..#....
+'''
+
+[[samples]]
+name = "6 Square Sample 1"
+part = 2
+answer = 6
+data = '''
+#..#..#
+.......
+.......
+#..#..#
+.......
+.......
+#..#..#
+'''
+
+[[samples]]
+name = "6 Square Sample 2"
+part = 2
+answer = 6
+data = '''
+..#....
+....#..
+.#....#
+...#...
+#....#.
+..#....
+....#..
+'''
+
+[[samples]]
+name = "5 Square Sample 1"
+part = 2
+answer = 5
+data = '''
+#.###
+.##.#
+##.##
+.#.#.
+.##.#
+'''
+
+[[samples]]
+name = "196 Square Sample 1"
+part = 2
+answer = 196
+data = '''
+#######
+#######
+#######
+#######
+#######
+#######
+#######
+'''
