@@ -23,6 +23,12 @@ def run(default_path, part1, part2):
         raise ValueError("Expected a samples array")
 
     failed = False
+    part1_pass_cnt = 0
+    part1_with_answer_cnt = 0
+    part1_total_cnt = 0
+    part2_pass_cnt = 0
+    part2_with_answer_cnt = 0
+    part2_total_cnt = 0
     for sample in samples:
         name, part, data = sample["name"], sample["part"], sample["data"]
         if not isinstance(name, str) or not isinstance(data, str):
@@ -31,19 +37,34 @@ def run(default_path, part1, part2):
             raise ValueError(f"{name}: part must be 1 or 2")
 
         print(f"{name} (Part {part})")
-        solution = part1 if part == 1 else part2
+        if part == 1:
+            solution = part1
+            part1_total_cnt += 1
+        else:
+            solution = part2
+            part2_total_cnt += 1
+
         result = str(time_solution(solution, data))
         print("Answer:", result)
         if "answer" in sample:
+            if part == 1:
+                part1_with_answer_cnt += 1
+            else:
+                part2_with_answer_cnt += 1
+
             expected = sample["answer"]
             if type(expected) not in (int, str):
                 raise ValueError(f"{name}: answer must be an integer or string")
             if result == str(expected):
                 print("PASS")
+                if part == 1:
+                    part1_pass_cnt += 1
+                else:
+                    part2_pass_cnt += 1
             else:
                 print(f"FAIL - expected {str(expected)!r}, got {result!r}")
-                failed = True
+                raise SystemExit(1)
             print()
 
-    if failed:
-        raise SystemExit(1)
+    print(f"Part1 total: {part1_total_cnt} | Part1 Pass Rate: {part1_pass_cnt}/{part1_pass_cnt}")
+    print(f"Part2 total: {part2_total_cnt} | Part2 Pass Rate: {part2_pass_cnt}/{part2_pass_cnt}")
