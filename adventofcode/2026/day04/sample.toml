@@ -1,18 +1,55 @@
 [[samples]]
 name = "Sample 1"
 part = 1
+answer = 3
 data = '''
 rgbrgbrgbr
+'''
+
+[[samples]]
+name = "Sample 2"
+part = 1
+answer = 2
+data = '''
 ?rv
+'''
+
+[[samples]]
+name = "Sample 3"
+part = 1
+answer = 5
+data = '''
 o??v???y
+'''
+
+[[samples]]
+name = "Sample 4"
+part = 1
+answer = 4
+data = '''
 ??bg?v??
+'''
+
+[[samples]]
+name = "Sample 5"
+part = 1
+answer = 1
+data = '''
 ??b?????
-???
 '''
 
 [[samples]]
 name = "Sample 1"
-part = 2
+part = 1
+answer = 1
+data = '''
+???
+'''
+
+[[samples]]
+name = "Sample 7 - altogether"
+part = 1
+answer = 16
 data = '''
 rgbrgbrgbr
 ?rv
