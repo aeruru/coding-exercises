@@ -4,20 +4,21 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[4]))
 from timing import time_solution
 
-# given a waypoint color, return its index
-def pI(waypoint: str):
-    index = 0 # for if waypoint = r
-    if waypoint == "o":
-        index = 1
-    if waypoint == "y":
-        index = 2
-    if waypoint == "g":
-        index = 3
-    if waypoint == "b":
-        index = 4
-    if waypoint == "v":
-        index = 5
-    return index
+# didn't end up needing this function :p
+# # given a waypoint color, return its index
+# def pI(waypoint: str):
+#     index = 0 # for if waypoint = r
+#     if waypoint == "o":
+#         index = 1
+#     if waypoint == "y":
+#         index = 2
+#     if waypoint == "g":
+#         index = 3
+#     if waypoint == "b":
+#         index = 4
+#     if waypoint == "v":
+#         index = 5
+#     return index
 
 
 def part1(data: str):
@@ -39,15 +40,46 @@ def part1(data: str):
         total_distance += next_waypoint_index - current_point
 
         # reset current point
-        current_point = pI(char)
+        current_point = next_waypoint_index % 6
 
     # return total
     return total_distance
 
 
 def part2(data: str):
-    # TODO
-    return "Not implemented"
+    # create r, v, b, g, y, o keys in dict, value 0. num per-color instructions
+    num_waypoints = {"r": 0, "v": 0, "b": 0, "g": 0, "y": 0, "o": 0}
+
+    # iterate through input program (for char in input)
+    for char in data:
+        num_waypoints[char] += 1
+
+    # from r to r is 6, r to v is 5, v to v is 6, v to b is 5
+
+    # create total distance variable
+    # create variable for what to add to total distance. start at 6
+    total_distance = 0
+    waypoint_distance = 6
+
+    for waypoint in num_waypoints:
+        num = num_waypoints[waypoint]
+
+        # if 0, skip and subtract 1 from what to add to total distance
+        if num == 0:
+            waypoint_distance -= 1
+            continue
+
+        # r: add 6 for every instance, no change
+        # v: add 5 for first instance, then 6 for others
+        total_distance += waypoint_distance
+
+        # my comments suck kek but I'm out of time
+        waypoint_distance = 6
+        total_distance += waypoint_distance * (num - 1)
+
+        waypoint_distance -= 1
+
+    return total_distance
 
 
 if __name__ == "__main__":
