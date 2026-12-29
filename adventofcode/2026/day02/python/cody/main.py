@@ -24,8 +24,15 @@ def part2(data: str):
     # of orange in the input. The best way to rearrange things is always
     # all reds, then all violets, then all blues, then all greens, and then
     # so on. The amount of them doesn't matter, even if they're zero (in
-    #the case of everything but orange, when it's zero then it does matter).
-    return len(data)*6 - 5
+    # the case of everything but orange, when it's zero then it does matter).
+
+    # edit: making it work for everything
+    if ("o" in data): return len(data)*6 - 5
+    if ("y" in data): return len(data)*6 - 4
+    if ("g" in data): return len(data)*6 - 3
+    if ("b" in data): return len(data)*6 - 2
+    if ("v" in data): return len(data)*6 - 1
+    return len(data)*6
 
 
 if __name__ == "__main__":
